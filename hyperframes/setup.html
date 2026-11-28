@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>HyperFrames setup</title>
+<meta name="theme-color" content="#F3EEE3">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<main class="page wide">
+  <header class="who"><img src="../assets/logo.jpg" width="36" height="36" alt="Muhammad Ismael"><a href="https://www.instagram.com/hey_ismaeel/">@hey_ismaeel</a></header>
+  <p class="echo">Your setup</p>
+  <h1 style="margin-top:8px">HyperFrames setup</h1>
+  <p class="lede">HyperFrames is HeyGen's open-source video editor. Your AI writes the video as a web page and HyperFrames renders it to MP4. Pick a route and follow the steps.</p>
+  <div class="note"><h2>Before you start</h2>
+    <p>Route A needs nothing but a computer. The Studio app has a free plan; Pro adds more AI models. <a href="https://hyperframes.studio/pricing">See current plans</a>.</p>
+    <p>Route B needs Claude Code. Route C needs Node.js 22 or newer and FFmpeg.</p>
+  </div>
+  <section>
+    <h2>Route A: Studio app</h2>
+    <p>No code. Best if you have never opened a terminal.</p>
+    <ol class="steps">
+      <li><h3>Download the app</h3><p>Open the <a href="https://hyperframes.studio/studio/download">official download page</a> and choose Mac, Windows or Linux.</p></li>
+      <li><h3>Start a video</h3><p>Describe the video you want, or drop in your own footage.</p></li>
+      <li><h3>Edit by typing or pointing</h3><p>Ask for a bigger title, a faster cut or new captions, and it changes just that. You can use the built-in agent on Pro, or your own Claude Code or Codex.</p></li>
+    </ol>
+  </section>
+  <section>
+    <h2>Route B: Claude Code</h2>
+    <p>Give Claude Code the HyperFrames skills, then ask for a video.</p>
+    <ol class="steps">
+      <li><h3>Install the plugin</h3><p>Run these two lines in your terminal.</p><div class="code"><pre><code>claude plugin marketplace add heygen-com/hyperframes
+claude plugin install hyperframes@hyperframes</code></pre></div></li>
+      <li><h3>Or install the skills</h3><p>This works for Claude Code, Codex, Cursor and other agents. Pick <strong>Core Skills</strong> in the picker.</p><div class="code"><pre><code>npx skills add heygen-com/hyperframes</code></pre></div></li>
+      <li><h3>Ask for a video</h3><p>Open Claude Code in a project folder and use the first prompt below.</p></li>
+    </ol>
+  </section>
+  <section>
+    <h2>Route C: command line</h2>
+    <p>Same engine, by hand. You write or edit the HTML yourself.</p>
+    <ol class="steps">
+      <li><h3>Create a project</h3><p>Replace <code>my-video</code> with any name.</p><div class="code"><pre><code>npx hyperframes init my-video
+cd my-video</code></pre></div></li>
+      <li><h3>Preview it</h3><p>Opens a live preview in your browser.</p><div class="code"><pre><code>npx hyperframes preview</code></pre></div></li>
+      <li><h3>Render the MP4</h3><p>Run this from the project folder.</p><div class="code"><pre><code>npx hyperframes render</code></pre></div></li>
+    </ol>
+  </section>
+  <section>
+    <h2>Your first three prompts</h2>
+    <p>Use them in Claude Code or the Studio app.</p>
+    <ol class="steps">
+      <li><h3>A product intro</h3><p>The example from the official README.</p><div class="code"><pre><code>Using /hyperframes, create a 10-second product intro with a fade-in title, a background video, and subtle background music.</code></pre></div></li>
+      <li><h3>Captions on your own clip</h3><p>Put a phone clip in the project folder first.</p><div class="code"><pre><code>Using /hyperframes, add animated captions to my clip and export a vertical video.</code></pre></div></li>
+      <li><h3>A launch video from your website</h3><p>Swap in your own link.</p><div class="code"><pre><code>Using /hyperframes, make a 20-second launch video from https://example.com</code></pre></div></li>
+    </ol>
+  </section>
+  <section>
+    <h2>Five habits</h2>
+    <ul class="tips">
+      <li><strong>Say the length and the format.</strong>&quot;20 seconds, vertical&quot; beats &quot;make a video&quot;.</li>
+      <li><strong>Describe the look.</strong>Name the colours, fonts and pace you want, or point it at your brand's design file.</li>
+      <li><strong>Change one thing at a time.</strong>Ask for a bigger title or a faster cut, check it, then ask for the next change.</li>
+      <li><strong>Preview before you render.</strong><code>npx hyperframes preview</code> is faster than rendering every draft.</li>
+      <li><strong>Keep the skills current.</strong>Run <code>npx hyperframes skills update</code> so the skills match your version.</li>
+    </ul>
+  </section>
+  <aside class="offer">
+    <h2>Go deeper with Claude.</h2>
+    <p>My Claude ebook and build services are one message away.</p>
+    <a class="btn" href="https://www.instagram.com/hey_ismaeel/">Message me on Instagram</a>
+  </aside>
+  <p class="sources">Source: <a href="https://github.com/heygen-com/hyperframes">HyperFrames on GitHub</a>, <a href="https://hyperframes.heygen.com/quickstart">Quickstart</a>, <a href="https://hyperframes.heygen.com/guides/plugins">Plugin guide</a>, <a href="https://hyperframes.studio/studio/download">Studio download</a></p>
+  <footer>@hey_ismaeel</footer>
+</main>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

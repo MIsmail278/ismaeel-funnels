@@ -1,0 +1,93 @@
+{
+  "slug": "hyperframes",
+  "keyword": "FRAME",
+  "tool": "HyperFrames",
+  "date": "2026-11-28",
+  "video": "exports/hyperframes/IMG_5110_hyperframes_reel.mp4",
+  "hub": "Describe a video. Get a real MP4.",
+  "optin": {
+    "title": "HyperFrames setup, free",
+    "headline": "Make your first HyperFrames video today.",
+    "description": "Three ways to start, from no code to the command line, plus three first prompts and five tips that make the output better.",
+    "bullets": [
+      "Three routes: the Studio app, Claude Code, or the command line.",
+      "Three prompts to try on your first video.",
+      "Five tips that make the output better."
+    ],
+    "button": "Send me the setup",
+    "privacy": "You get the setup by email, then my notes on building with AI. Unsubscribe any time."
+  },
+  "setup": {
+    "title": "HyperFrames setup",
+    "intro": "HyperFrames is HeyGen's open-source video editor. Your AI writes the video as a web page and HyperFrames renders it to MP4. Pick a route and follow the steps.",
+    "needs": [
+      "Route A needs nothing but a computer. The Studio app has a free plan; Pro adds more AI models. [See current plans](https://hyperframes.studio/pricing).",
+      "Route B needs Claude Code. Route C needs Node.js 22 or newer and FFmpeg."
+    ],
+    "sections": [
+      {
+        "heading": "Route A: Studio app",
+        "note": "No code. Best if you have never opened a terminal.",
+        "steps": [
+          { "title": "Download the app", "body": "Open the [official download page](https://hyperframes.studio/studio/download) and choose Mac, Windows or Linux." },
+          { "title": "Start a video", "body": "Describe the video you want, or drop in your own footage." },
+          { "title": "Edit by typing or pointing", "body": "Ask for a bigger title, a faster cut or new captions, and it changes just that. You can use the built-in agent on Pro, or your own Claude Code or Codex." }
+        ]
+      },
+      {
+        "heading": "Route B: Claude Code",
+        "note": "Give Claude Code the HyperFrames skills, then ask for a video.",
+        "steps": [
+          { "title": "Install the plugin", "body": "Run these two lines in your terminal.", "code": [
+            { "text": "claude plugin marketplace add heygen-com/hyperframes\nclaude plugin install hyperframes@hyperframes" }
+          ] },
+          { "title": "Or install the skills", "body": "This works for Claude Code, Codex, Cursor and other agents. Pick **Core Skills** in the picker.", "code": [
+            { "text": "npx skills add heygen-com/hyperframes" }
+          ] },
+          { "title": "Ask for a video", "body": "Open Claude Code in a project folder and use the first prompt below." }
+        ]
+      },
+      {
+        "heading": "Route C: command line",
+        "note": "Same engine, by hand. You write or edit the HTML yourself.",
+        "steps": [
+          { "title": "Create a project", "body": "Replace `my-video` with any name.", "code": [ { "text": "npx hyperframes init my-video\ncd my-video" } ] },
+          { "title": "Preview it", "body": "Opens a live preview in your browser.", "code": [ { "text": "npx hyperframes preview" } ] },
+          { "title": "Render the MP4", "body": "Run this from the project folder.", "code": [ { "text": "npx hyperframes render" } ] }
+        ]
+      },
+      {
+        "heading": "Your first three prompts",
+        "note": "Use them in Claude Code or the Studio app.",
+        "steps": [
+          { "title": "A product intro", "body": "The example from the official README.", "code": [ { "text": "Using /hyperframes, create a 10-second product intro with a fade-in title, a background video, and subtle background music." } ] },
+          { "title": "Captions on your own clip", "body": "Put a phone clip in the project folder first.", "code": [ { "text": "Using /hyperframes, add animated captions to my clip and export a vertical video." } ] },
+          { "title": "A launch video from your website", "body": "Swap in your own link.", "code": [ { "text": "Using /hyperframes, make a 20-second launch video from https://example.com" } ] }
+        ]
+      }
+    ],
+    "tips": [
+      { "title": "Say the length and the format.", "body": "\"20 seconds, vertical\" beats \"make a video\"." },
+      { "title": "Describe the look.", "body": "Name the colours, fonts and pace you want, or point it at your brand's design file." },
+      { "title": "Change one thing at a time.", "body": "Ask for a bigger title or a faster cut, check it, then ask for the next change." },
+      { "title": "Preview before you render.", "body": "`npx hyperframes preview` is faster than rendering every draft." },
+      { "title": "Keep the skills current.", "body": "Run `npx hyperframes skills update` so the skills match your version." }
+    ],
+    "sources": [
+      { "label": "HyperFrames on GitHub", "url": "https://github.com/heygen-com/hyperframes" },
+      { "label": "Quickstart", "url": "https://hyperframes.heygen.com/quickstart" },
+      { "label": "Plugin guide", "url": "https://hyperframes.heygen.com/guides/plugins" },
+      { "label": "Studio download", "url": "https://hyperframes.studio/studio/download" }
+    ]
+  },
+  "card": {
+    "caption": "Comment FRAME and I'll send you the link and the full setup.",
+    "dm": "Here's HyperFrames by HeyGen, with a step-by-step setup. Drop your email and I'll send it straight over: {{URL}}",
+    "followup": "Did you grab the HyperFrames setup? It's here when you're ready: {{URL}}"
+  },
+  "email": {
+    "subject": "Your HyperFrames setup",
+    "body": "Hey {{ subscriber.first_name }},\n\nTap the button below. It confirms your email and opens your HyperFrames setup.\n\nThe Studio app and the command line both run on a computer, so save this email and open it there when you're ready.\n\nMuhammad",
+    "button": "Open my setup"
+  }
+}
