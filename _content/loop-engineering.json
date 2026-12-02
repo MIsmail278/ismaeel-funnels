@@ -1,0 +1,89 @@
+{
+  "slug": "loop-engineering",
+  "keyword": "LOOP",
+  "tool": "Loop engineering",
+  "date": "2026-12-02",
+  "video": "exports/loopeng/IMG_5143_loopeng_reel.mp4",
+  "hub": "Stop prompting. Build your first loop.",
+  "optin": {
+    "title": "Your first loop, free",
+    "headline": "Build your first Claude Code loop today.",
+    "description": "The four steps from the reel with the exact commands: a goal with a finish line, a separate reviewer, and a loop that runs on repeat.",
+    "bullets": [
+      "The four steps, with the exact /goal, /loop and /schedule commands.",
+      "A copy-paste reviewer agent, so Claude never grades its own work.",
+      "Five habits for goals that actually finish."
+    ],
+    "button": "Send me the guide",
+    "privacy": "You get the guide by email, then my notes on building with AI. Unsubscribe any time."
+  },
+  "setup": {
+    "title": "Your first loop",
+    "intro": "Loop engineering means you stop typing every next step. You write down what done looks like, Claude works toward it turn by turn, a second agent checks the work, and the loop runs on a schedule. Four steps.",
+    "needs": [
+      "Claude Code, installed and signed in, and a project with something it can check, like a test suite.",
+      "Step 4's /schedule runs in Anthropic's cloud. It is in research preview and needs a paid claude.ai plan. [See which plans include it](https://code.claude.com/docs/en/routines)."
+    ],
+    "sections": [
+      {
+        "heading": "Step 1: Pick one boring thing",
+        "note": "A job you check by hand every day, with an answer a command can prove.",
+        "steps": [
+          { "title": "Choose the job", "body": "Good first loops: failing tests, new issues, broken links. Pick one." },
+          { "title": "Find its proof", "body": "Write down the command that shows it is done, such as `npm test` exiting 0 or `git status` being clean. The checker in step 2 only sees what shows up in the conversation, so the proof has to be something Claude runs." }
+        ]
+      },
+      {
+        "heading": "Step 2: Give it a finish line with /goal",
+        "note": "One measurable end state, how to prove it, and a limit.",
+        "steps": [
+          { "title": "Open Claude Code in your project", "body": "Run this in your project folder.", "code": [ { "text": "claude" } ] },
+          { "title": "Set the goal", "body": "Type `/goal` and the condition. Claude starts straight away, and a `◎ /goal active` marker shows while it works.", "code": [ { "text": "/goal all tests in test/auth pass and the lint step is clean, or stop after 20 turns" } ] },
+          { "title": "Not this", "body": "`/goal make it better` has no finish line, so there is nothing to check. Name an end state Claude can show." },
+          { "title": "Let it run", "body": "After every turn, a small fast model checks the condition against the conversation. Not met: Claude keeps going. Met: the goal clears. Run `/goal` on its own to see progress, and `/goal clear` to stop it." }
+        ]
+      },
+      {
+        "heading": "Step 3: Add a separate checker",
+        "note": "Never let the agent that wrote the fix grade it.",
+        "steps": [
+          { "title": "Create a reviewer agent", "body": "Save this as `.claude/agents/code-reviewer.md` in your project. It is the example from Claude Code's docs, and it runs in its own context window.", "code": [ { "text": "---\nname: code-reviewer\ndescription: Reviews code for quality and best practices\ntools: Read, Glob, Grep\nmodel: sonnet\n---\n\nYou are a code reviewer. When invoked, analyze the code and provide\nspecific, actionable feedback on quality, security, and best practices." } ] },
+          { "title": "Put the review in the goal", "body": "Name the reviewer in the condition, so its verdict has to show up in the conversation before the goal can clear.", "code": [ { "text": "/goal all tests in test/auth pass, the code-reviewer agent has reviewed the fix and found no blocking issues, or stop after 20 turns" } ] },
+          { "title": "Or ask for it directly", "body": "Name the agent and Claude hands it the job.", "code": [ { "text": "Use the code-reviewer agent to review the fix" } ] }
+        ]
+      },
+      {
+        "heading": "Step 4: Put it on repeat",
+        "note": "/loop while your session is open. /schedule when it isn't.",
+        "steps": [
+          { "title": "/loop: every few minutes", "body": "Runs on your machine while Claude Code is open. Put the interval first: `s`, `m`, `h` or `d`. To stop a fixed-interval loop, ask Claude, for example \"cancel the test check loop\". Esc doesn't stop it. Loops expire after 30 days.", "code": [ { "text": "/loop 5m check whether the tests in test/auth pass and fix any that fail" } ] },
+          { "title": "/schedule: every morning, laptop closed", "body": "Runs in Anthropic's cloud, so it keeps working when your laptop is closed. Each run clones your repo fresh and pushes to a `claude/` branch. Run `/schedule list` to see your tasks, and pause or delete them at [claude.ai/code/routines](https://claude.ai/code/routines).", "code": [ { "text": "/schedule daily at 9am, run the tests in test/auth and fix any failures" } ] }
+        ]
+      }
+    ],
+    "tips": [
+      { "title": "One end state.", "body": "A test result, a build exit code, a file count or an empty queue. One thing Claude can show." },
+      { "title": "Say how to prove it.", "body": "\"`npm test` exits 0\" beats \"the tests look fine\"." },
+      { "title": "Say what must not change.", "body": "For example \"no other test file is modified\"." },
+      { "title": "Add a limit.", "body": "End the condition with \"or stop after 20 turns\". Claude reports progress against it every turn." },
+      { "title": "Run unattended goals in auto mode.", "body": "A goal doesn't change your permission mode. In Manual mode Claude still stops to ask before tools your settings don't allow." }
+    ],
+    "sources": [
+      { "label": "Claude Code docs: /goal", "url": "https://code.claude.com/docs/en/goal" },
+      { "label": "Claude Code docs: /loop and scheduled tasks", "url": "https://code.claude.com/docs/en/scheduled-tasks" },
+      { "label": "Claude Code docs: cloud scheduled tasks (/schedule)", "url": "https://code.claude.com/docs/en/routines" },
+      { "label": "Claude Code docs: subagents", "url": "https://code.claude.com/docs/en/sub-agents" },
+      { "label": "Addy Osmani, \"Loop Engineering\" (O'Reilly Radar)", "url": "https://www.oreilly.com/radar/loop-engineering/" }
+    ]
+  },
+  "card": {
+    "caption": "Comment LOOP and I'll send you the full guide to your first loop.",
+    "dm": "Here's your first loop, step by step: /goal, a reviewer agent, /loop and /schedule. Drop your email and I'll send it straight over: {{URL}}",
+    "followup": "Did you grab the loop guide? It's here when you're ready: {{URL}}"
+  },
+  "email": {
+    "subject": "Your first loop",
+    "body": "Hey {{ subscriber.first_name }},\n\nTap the button below. It confirms your email and opens your first-loop guide.\n\nYou'll run it in Claude Code on a computer, so save this email and open it there when you're ready.\n\nMuhammad",
+    "button": "Open my guide"
+  }
+}

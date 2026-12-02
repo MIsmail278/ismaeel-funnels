@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Your first loop</title>
+<meta name="theme-color" content="#F3EEE3">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<main class="page wide">
+  <header class="who"><img src="../assets/logo.jpg" width="36" height="36" alt="Muhammad Ismael"><a href="https://www.instagram.com/hey_ismaeel/">@hey_ismaeel</a></header>
+  <p class="echo">Your setup</p>
+  <h1 style="margin-top:8px">Your first loop</h1>
+  <p class="lede">Loop engineering means you stop typing every next step. You write down what done looks like, Claude works toward it turn by turn, a second agent checks the work, and the loop runs on a schedule. Four steps.</p>
+  <div class="note"><h2>Before you start</h2>
+    <p>Claude Code, installed and signed in, and a project with something it can check, like a test suite.</p>
+    <p>Step 4's /schedule runs in Anthropic's cloud. It is in research preview and needs a paid claude.ai plan. <a href="https://code.claude.com/docs/en/routines">See which plans include it</a>.</p>
+  </div>
+  <section>
+    <h2>Step 1: Pick one boring thing</h2>
+    <p>A job you check by hand every day, with an answer a command can prove.</p>
+    <ol class="steps">
+      <li><h3>Choose the job</h3><p>Good first loops: failing tests, new issues, broken links. Pick one.</p></li>
+      <li><h3>Find its proof</h3><p>Write down the command that shows it is done, such as <code>npm test</code> exiting 0 or <code>git status</code> being clean. The checker in step 2 only sees what shows up in the conversation, so the proof has to be something Claude runs.</p></li>
+    </ol>
+  </section>
+  <section>
+    <h2>Step 2: Give it a finish line with /goal</h2>
+    <p>One measurable end state, how to prove it, and a limit.</p>
+    <ol class="steps">
+      <li><h3>Open Claude Code in your project</h3><p>Run this in your project folder.</p><div class="code"><pre><code>claude</code></pre></div></li>
+      <li><h3>Set the goal</h3><p>Type <code>/goal</code> and the condition. Claude starts straight away, and a <code>◎ /goal active</code> marker shows while it works.</p><div class="code"><pre><code>/goal all tests in test/auth pass and the lint step is clean, or stop after 20 turns</code></pre></div></li>
+      <li><h3>Not this</h3><p><code>/goal make it better</code> has no finish line, so there is nothing to check. Name an end state Claude can show.</p></li>
+      <li><h3>Let it run</h3><p>After every turn, a small fast model checks the condition against the conversation. Not met: Claude keeps going. Met: the goal clears. Run <code>/goal</code> on its own to see progress, and <code>/goal clear</code> to stop it.</p></li>
+    </ol>
+  </section>
+  <section>
+    <h2>Step 3: Add a separate checker</h2>
+    <p>Never let the agent that wrote the fix grade it.</p>
+    <ol class="steps">
+      <li><h3>Create a reviewer agent</h3><p>Save this as <code>.claude/agents/code-reviewer.md</code> in your project. It is the example from Claude Code's docs, and it runs in its own context window.</p><div class="code"><pre><code>---
+name: code-reviewer
+description: Reviews code for quality and best practices
+tools: Read, Glob, Grep
+model: sonnet
+---
+
+You are a code reviewer. When invoked, analyze the code and provide
+specific, actionable feedback on quality, security, and best practices.</code></pre></div></li>
+      <li><h3>Put the review in the goal</h3><p>Name the reviewer in the condition, so its verdict has to show up in the conversation before the goal can clear.</p><div class="code"><pre><code>/goal all tests in test/auth pass, the code-reviewer agent has reviewed the fix and found no blocking issues, or stop after 20 turns</code></pre></div></li>
+      <li><h3>Or ask for it directly</h3><p>Name the agent and Claude hands it the job.</p><div class="code"><pre><code>Use the code-reviewer agent to review the fix</code></pre></div></li>
+    </ol>
+  </section>
+  <section>
+    <h2>Step 4: Put it on repeat</h2>
+    <p>/loop while your session is open. /schedule when it isn't.</p>
+    <ol class="steps">
+      <li><h3>/loop: every few minutes</h3><p>Runs on your machine while Claude Code is open. Put the interval first: <code>s</code>, <code>m</code>, <code>h</code> or <code>d</code>. To stop a fixed-interval loop, ask Claude, for example &quot;cancel the test check loop&quot;. Esc doesn't stop it. Loops expire after 30 days.</p><div class="code"><pre><code>/loop 5m check whether the tests in test/auth pass and fix any that fail</code></pre></div></li>
+      <li><h3>/schedule: every morning, laptop closed</h3><p>Runs in Anthropic's cloud, so it keeps working when your laptop is closed. Each run clones your repo fresh and pushes to a <code>claude/</code> branch. Run <code>/schedule list</code> to see your tasks, and pause or delete them at <a href="https://claude.ai/code/routines">claude.ai/code/routines</a>.</p><div class="code"><pre><code>/schedule daily at 9am, run the tests in test/auth and fix any failures</code></pre></div></li>
+    </ol>
+  </section>
+  <section>
+    <h2>Five habits</h2>
+    <ul class="tips">
+      <li><strong>One end state.</strong>A test result, a build exit code, a file count or an empty queue. One thing Claude can show.</li>
+      <li><strong>Say how to prove it.</strong>&quot;<code>npm test</code> exits 0&quot; beats &quot;the tests look fine&quot;.</li>
+      <li><strong>Say what must not change.</strong>For example &quot;no other test file is modified&quot;.</li>
+      <li><strong>Add a limit.</strong>End the condition with &quot;or stop after 20 turns&quot;. Claude reports progress against it every turn.</li>
+      <li><strong>Run unattended goals in auto mode.</strong>A goal doesn't change your permission mode. In Manual mode Claude still stops to ask before tools your settings don't allow.</li>
+    </ul>
+  </section>
+  <aside class="offer">
+    <h2>Go deeper with Claude.</h2>
+    <p>My Claude ebook and build services are one message away.</p>
+    <a class="btn" href="https://www.instagram.com/hey_ismaeel/">Message me on Instagram</a>
+  </aside>
+  <p class="sources">Source: <a href="https://code.claude.com/docs/en/goal">Claude Code docs: /goal</a>, <a href="https://code.claude.com/docs/en/scheduled-tasks">Claude Code docs: /loop and scheduled tasks</a>, <a href="https://code.claude.com/docs/en/routines">Claude Code docs: cloud scheduled tasks (/schedule)</a>, <a href="https://code.claude.com/docs/en/sub-agents">Claude Code docs: subagents</a>, <a href="https://www.oreilly.com/radar/loop-engineering/">Addy Osmani, &quot;Loop Engineering&quot; (O'Reilly Radar)</a></p>
+  <footer>@hey_ismaeel</footer>
+</main>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

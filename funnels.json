@@ -1,5 +1,19 @@
 [
   {
+    "slug": "loop-engineering",
+    "keyword": "LOOP",
+    "tool": "Loop engineering",
+    "tag": "lead-loop-engineering",
+    "tag_id": 26746520,
+    "kit_form_id": null,
+    "kit_form_uid": null,
+    "kit_action": null,
+    "page_url": "https://mismail278.github.io/ismaeel-funnels/loop-engineering/",
+    "setup_url": "https://mismail278.github.io/ismaeel-funnels/loop-engineering/setup.html",
+    "date": "2026-12-02",
+    "video_file": "exports/loopeng/IMG_5143_loopeng_reel.mp4"
+  },
+  {
     "slug": "hyperframes",
     "keyword": "FRAME",
     "tool": "HyperFrames",
@@ -11,7 +25,7 @@
     "page_url": "https://mismail278.github.io/ismaeel-funnels/hyperframes/",
     "setup_url": "https://mismail278.github.io/ismaeel-funnels/hyperframes/setup.html",
     "date": "2026-11-28",
-    "video_file": "exports/hyperframes/IMG_5110_hyperframes_reel.mp4"
+    "video_file": "exports/hyperframes/IMG_5110_hyperframes_reel_v2.mp4"
   },
   {
     "slug": "ai-watchlist",
